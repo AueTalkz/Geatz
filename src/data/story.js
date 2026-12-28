@@ -19,7 +19,7 @@ export const profile = {
    * Add real URLs only. Empty strings are intentionally hidden (no dead # links).
    */
   socials: [
-    { label: 'Instagram', url: '' },
+    { label: 'Instagram', url: 'https://www.instagram.com/itz_geatz/' },
     { label: 'YouTube', url: '' },
   ],
 };
