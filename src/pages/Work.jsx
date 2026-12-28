@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import VideoCard from '../components/VideoCard';
 import VideoModal from '../components/VideoModal';
-import { CATEGORIES, getCategoryPillClass, videos } from '../data/work';
+import { CATEGORIES, RATIOS, getCategoryPillClass, videos } from '../data/work';
 
 const Work = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [activeRatio, setActiveRatio] = useState('All');
   const [query, setQuery] = useState('');
   const [viewMode, setViewMode] = useState('grid');
   const [activeVideo, setActiveVideo] = useState(null);
@@ -17,16 +18,18 @@ const Work = () => {
     const q = query.trim().toLowerCase();
     return videos.filter((item) => {
       const catMatch = activeCategory === 'All' || item.category === activeCategory;
-      if (!catMatch) return false;
+      const ratioMatch = activeRatio === 'All' || item.aspectRatio === activeRatio;
+      if (!catMatch || !ratioMatch) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q)
         || item.category.toLowerCase().includes(q)
+        || item.aspectRatio.toLowerCase().includes(q)
         || (item.note && item.note.toLowerCase().includes(q))
         || (item.client && item.client.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, activeRatio, query]);
 
   return (
     <div className="page">
@@ -40,8 +43,8 @@ const Work = () => {
             The <span className="text-gradient">Work.</span>
           </h1>
           <p className="lead" style={{ color: 'var(--muted)' }}>
-            Filter by vibe, search by title, or switch to index mode. Every cut opens in the same
-            cinema screening room — use arrow keys to flip through.
+            Filter by category or aspect ratio (`9:16` reels vs `16:9` widescreen), search by title,
+            or switch to index mode.
           </p>
 
           <div className="work-toolbar">
@@ -65,6 +68,19 @@ const Work = () => {
             </div>
 
             <div className="toolbar-controls">
+              <div className="view-toggle" role="group" aria-label="Filter by aspect ratio">
+                {RATIOS.map((ratio) => (
+                  <button
+                    key={ratio}
+                    type="button"
+                    className={`view-btn ${activeRatio === ratio ? 'active' : ''}`}
+                    onClick={() => setActiveRatio(ratio)}
+                  >
+                    {ratio === 'All' ? 'All Ratios' : ratio}
+                  </button>
+                ))}
+              </div>
+
               <input
                 type="search"
                 className="search-input"
@@ -111,7 +127,7 @@ const Work = () => {
                 No matching cuts.
               </p>
               <p style={{ marginTop: '0.5rem', color: 'var(--muted)' }}>
-                Try clearing your search or switching back to All.
+                Try clearing your search or resetting the filters.
               </p>
               <button
                 type="button"
@@ -120,6 +136,7 @@ const Work = () => {
                 onClick={() => {
                   setQuery('');
                   setActiveCategory('All');
+                  setActiveRatio('All');
                 }}
               >
                 Reset filters
@@ -150,6 +167,9 @@ const Work = () => {
                     )}
                   </div>
                   <div className="index-meta">
+                    <span className="chip chip-glass">
+                      {video.aspectRatio}
+                    </span>
                     <span className={`chip ${getCategoryPillClass(video.category)}`}>
                       {video.category}
                     </span>

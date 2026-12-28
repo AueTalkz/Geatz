@@ -7,7 +7,8 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
   const currentIndex = video ? items.findIndex((item) => item.id === video.id) : -1;
   const hasNav = items.length > 1 && currentIndex !== -1;
 
-  const isShort = Boolean(video?.source && /youtube\.com\/shorts\//i.test(video.source));
+  const isShort = video?.aspectRatio === '9:16'
+    || Boolean(video?.source && /youtube\.com\/shorts\//i.test(video.source));
   const isVertical = frameMode === '9:16' || (frameMode === 'auto' && isShort);
 
   const goPrev = () => {
@@ -61,7 +62,9 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
               <span className={`chip ${getCategoryPillClass(video.category)}`}>
                 {video.category}
               </span>
-              <span className="chip chip-glass">CUT #{video.index}</span>
+              <span className="chip chip-glass">
+                {video.aspectRatio === '9:16' ? '9:16 Reel' : '16:9 Wide'} · #{video.index}
+              </span>
             </div>
             <h2 id="video-modal-title" className="modal-title display">
               {video.title}

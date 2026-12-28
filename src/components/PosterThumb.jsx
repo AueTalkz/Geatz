@@ -75,6 +75,8 @@ const PosterThumb = ({ video, showTitle = true, showPlay = true }) => {
     accent: '#ffb000',
   };
 
+  const isVertical = video.aspectRatio === '9:16';
+
   return (
     <div className="poster-thumb" style={{ backgroundColor: bg, color: fg }}>
       {showImage ? (
@@ -84,6 +86,7 @@ const PosterThumb = ({ video, showTitle = true, showPlay = true }) => {
             alt={video.title}
             loading="lazy"
             referrerPolicy="no-referrer"
+            style={{ objectPosition: isVertical ? 'center 22%' : 'center center' }}
             onError={() => setImgFailed(true)}
           />
           <div className="poster-thumb-scrim" aria-hidden="true" />

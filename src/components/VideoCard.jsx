@@ -1,37 +1,41 @@
 import PosterThumb from './PosterThumb';
 import { getCategoryPillClass } from '../data/work';
 
-const VideoCard = ({ video, onSelect }) => (
-  <button
-    type="button"
-    className="video-card"
-    onClick={() => onSelect(video)}
-    aria-label={`Watch ${video.title}`}
-  >
-    <div className="video-card-media">
-      <PosterThumb video={video} showTitle={false} showPlay={true} />
-    </div>
+const VideoCard = ({ video, onSelect }) => {
+  const isVertical = video.aspectRatio === '9:16';
 
-    <div className="video-card-body">
-      <div className="video-card-top">
-        <span className={`chip ${getCategoryPillClass(video.category)}`}>
-          {video.category}
-        </span>
-        <span className="mono" style={{ opacity: 0.65, fontSize: '0.7rem' }}>
-          #{video.index}
-        </span>
+  return (
+    <button
+      type="button"
+      className="video-card"
+      onClick={() => onSelect(video)}
+      aria-label={`Watch ${video.title}`}
+    >
+      <div className="video-card-media">
+        <PosterThumb video={video} showTitle={false} showPlay={true} />
       </div>
 
-      <h3 className="video-card-title">{video.title}</h3>
+      <div className="video-card-body">
+        <div className="video-card-top">
+          <span className={`chip ${getCategoryPillClass(video.category)}`}>
+            {video.category}
+          </span>
+          <span className="chip chip-glass">
+            {isVertical ? '9:16 Reel' : '16:9 Wide'}
+          </span>
+        </div>
 
-      {video.note && <p className="video-card-note">{video.note}</p>}
+        <h3 className="video-card-title">{video.title}</h3>
 
-      <div className="video-card-foot">
-        <span>Watch cut</span>
-        <span aria-hidden="true">↗</span>
+        {video.note && <p className="video-card-note">{video.note}</p>}
+
+        <div className="video-card-foot">
+          <span>Watch cut · #{video.index}</span>
+          <span aria-hidden="true">↗</span>
+        </div>
       </div>
-    </div>
-  </button>
-);
+    </button>
+  );
+};
 
 export default VideoCard;
