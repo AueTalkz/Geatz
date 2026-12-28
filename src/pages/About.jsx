@@ -19,46 +19,55 @@ const About = () => {
     <div className="page">
       <section className="page-hero band-gold">
         <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              gap: '1.5rem',
-            }}
-          >
+          <div className="about-hero-grid">
             <div>
               <span className="eyebrow" style={{ color: 'var(--ink)' }}>
-                About {profile.name}
+                <span className="eyebrow-bar" />
+                About the creator
               </span>
-              <h1 className="page-hero-title display">So, who is Geatz?</h1>
+              <h1 className="page-hero-title display">
+                So, who is {profile.name}?
+              </h1>
+
+              <div className="lang-switch" role="group" aria-label="Story language" style={{ marginTop: '1.25rem' }}>
+                <button
+                  type="button"
+                  className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
+                  aria-pressed={lang === 'en'}
+                  onClick={() => setLang('en')}
+                >
+                  CH 01 · English
+                </button>
+                <button
+                  type="button"
+                  className={`lang-btn ${lang === 'ta' ? 'active' : ''}`}
+                  aria-pressed={lang === 'ta'}
+                  onClick={() => setLang('ta')}
+                >
+                  CH 02 · Tanglish
+                </button>
+              </div>
             </div>
 
-            <div className="lang-switch" role="group" aria-label="Story language">
-              <button
-                type="button"
-                className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                className={`lang-btn ${lang === 'ta' ? 'active' : ''}`}
-                aria-pressed={lang === 'ta'}
-                onClick={() => setLang('ta')}
-              >
-                Tanglish
-              </button>
+            <div className="creator-badge-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="chip chip-pink">● On air</span>
+                <span className="mono" style={{ color: 'var(--gold)' }}>ID // 001</span>
+              </div>
+              <div className="display text-gradient" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.6rem)' }}>
+                Itz {profile.name}
+              </div>
+              <p style={{ color: 'var(--muted)', fontSize: '0.96rem' }}>
+                {profile.role}. Experimenting with edits, scripts, pacing, and stories that people
+                actually finish watching.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── STORY ── */}
-      <section className="band band-white">
+      <section className="band band-dark">
         <div className="container">
           <div className="story-stack">
             {lines.map((line, index) => (
@@ -71,12 +80,13 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── PRINCIPLES ── */}
+      {/* ── 5 CREATOR RULES ── */}
       <section className="band band-paper">
         <div className="container">
           <div className="section-head">
             <div>
               <span className="eyebrow" style={{ color: 'var(--blue)' }}>
+                <span className="eyebrow-bar" />
                 Principles
               </span>
               <h2 className="section-title display">How I think about content.</h2>
@@ -97,41 +107,45 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── SKILLS & TOOLS ── */}
-      <section className="band band-white" style={{ borderBottom: hasResume ? undefined : 'none' }}>
+      {/* ── EDIT SUITE DECK: SKILLS & TOOLS ── */}
+      <section className="band band-elevated">
         <div className="container">
           <div className="two-col-grid">
             <div>
-              <span className="eyebrow" style={{ color: 'var(--pink)' }}>
+              <span className="eyebrow" style={{ color: 'var(--pink-bright)' }}>
+                <span className="eyebrow-bar" />
                 Skills
               </span>
-              <h2 className="section-title display" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)' }}>
+              <h2 className="section-title display" style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.5rem)' }}>
                 What I bring.
               </h2>
-              <div className="sticker-cloud">
-                {skills.map((skill) => (
-                  <span key={skill} className="sticker-item">
-                    {skill}
-                  </span>
+              <div className="deck-grid">
+                {skills.map((skill, idx) => (
+                  <div key={skill} className="deck-key">
+                    <span className="deck-key-code">SKL-{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{skill}</span>
+                  </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <span className="eyebrow" style={{ color: 'var(--blue)' }}>
-                Tools
+              <span className="eyebrow" style={{ color: 'var(--gold)' }}>
+                <span className="eyebrow-bar" />
+                Toolkit
               </span>
-              <h2 className="section-title display" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)' }}>
+              <h2 className="section-title display" style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.5rem)' }}>
                 What I cut on.
               </h2>
-              <div className="sticker-cloud">
-                {tools.map((tool) => (
-                  <span key={tool} className="sticker-item">
-                    {tool}
-                  </span>
+              <div className="deck-grid">
+                {tools.map((tool, idx) => (
+                  <div key={tool} className="deck-key">
+                    <span className="deck-key-code">APP-{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{tool}</span>
+                  </div>
                 ))}
               </div>
-              <p style={{ marginTop: '1.25rem', color: 'var(--ink-soft)', fontSize: '1rem' }}>
+              <p style={{ marginTop: '1.25rem', color: 'var(--muted)' }}>
                 Tools stay secondary to pacing, clarity, and story.
               </p>
             </div>
@@ -139,25 +153,26 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── EDUCATION & WORK (rendered when populated in src/data/story.js) ── */}
+      {/* ── OPTIONAL RESUME SECTIONS ── */}
       {hasResume && (
-        <section className="band band-paper" style={{ borderBottom: 'none' }}>
+        <section className="band band-paper">
           <div className="container">
             <div className="two-col-grid">
               {education.length > 0 && (
                 <div>
                   <span className="eyebrow" style={{ color: 'var(--blue)' }}>
+                    <span className="eyebrow-bar" />
                     Education
                   </span>
                   <div className="resume-list">
                     {education.map((item, idx) => (
                       <div key={idx} className="resume-card">
-                        <div className="resume-card-head">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontWeight: 800 }}>
                           <span>{item.title}</span>
                           <span style={{ color: 'var(--pink)' }}>{item.year}</span>
                         </div>
-                        <p className="resume-card-sub">{item.place}</p>
-                        {item.note && <p className="resume-card-sub">{item.note}</p>}
+                        <p style={{ color: 'var(--muted-dark)', marginTop: '0.25rem' }}>{item.place}</p>
+                        {item.note && <p style={{ color: 'var(--muted-dark)', marginTop: '0.25rem' }}>{item.note}</p>}
                       </div>
                     ))}
                   </div>
@@ -167,17 +182,18 @@ const About = () => {
               {experience.length > 0 && (
                 <div>
                   <span className="eyebrow" style={{ color: 'var(--pink)' }}>
+                    <span className="eyebrow-bar" />
                     Work
                   </span>
                   <div className="resume-list">
                     {experience.map((item, idx) => (
                       <div key={idx} className="resume-card">
-                        <div className="resume-card-head">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontWeight: 800 }}>
                           <span>{item.title}</span>
                           <span style={{ color: 'var(--blue)' }}>{item.year}</span>
                         </div>
-                        <p className="resume-card-sub">{item.place}</p>
-                        {item.note && <p className="resume-card-sub">{item.note}</p>}
+                        <p style={{ color: 'var(--muted-dark)', marginTop: '0.25rem' }}>{item.place}</p>
+                        {item.note && <p style={{ color: 'var(--muted-dark)', marginTop: '0.25rem' }}>{item.note}</p>}
                       </div>
                     ))}
                   </div>

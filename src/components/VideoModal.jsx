@@ -1,21 +1,25 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { resolveVideoSource } from '../utils/videoUtils';
 import { getCategoryPillClass } from '../data/work';
 
 const VideoModal = ({ video, items = [], onClose, onSelect }) => {
+  const [frameMode, setFrameMode] = useState('auto');
   const currentIndex = video ? items.findIndex((item) => item.id === video.id) : -1;
   const hasNav = items.length > 1 && currentIndex !== -1;
 
+  const isShort = Boolean(video?.source && /youtube\.com\/shorts\//i.test(video.source));
+  const isVertical = frameMode === '9:16' || (frameMode === 'auto' && isShort);
+
   const goPrev = () => {
     if (!hasNav) return;
-    const prevIndex = (currentIndex - 1 + items.length) % items.length;
-    onSelect(items[prevIndex]);
+    setFrameMode('auto');
+    onSelect(items[(currentIndex - 1 + items.length) % items.length]);
   };
 
   const goNext = () => {
     if (!hasNav) return;
-    const nextIndex = (currentIndex + 1) % items.length;
-    onSelect(items[nextIndex]);
+    setFrameMode('auto');
+    onSelect(items[(currentIndex + 1) % items.length]);
   };
 
   useEffect(() => {
@@ -53,9 +57,12 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div>
-            <span className={`pill ${getCategoryPillClass(video.category)}`}>
-              {video.category} · #{video.index}
-            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+              <span className={`chip ${getCategoryPillClass(video.category)}`}>
+                {video.category}
+              </span>
+              <span className="chip chip-glass">CUT #{video.index}</span>
+            </div>
             <h2 id="video-modal-title" className="modal-title display">
               {video.title}
             </h2>
@@ -71,18 +78,17 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
           </button>
         </div>
 
-        <div className="modal-stage">
+        <div className={`modal-stage ${isVertical ? 'is-vertical' : ''}`}>
           {source.type === 'direct' ? (
             <video src={source.embedUrl} controls playsInline autoPlay />
           ) : source.type === 'empty' ? (
             <div className="modal-empty-stage">
-              <span className="pill pill-gold">No video link yet</span>
+              <span className="chip chip-gold">No video link yet</span>
               <p className="display" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.5rem)' }}>
                 Ready for your cut.
               </p>
-              <p style={{ maxWidth: '46ch', opacity: 0.92 }}>
-                Open <code>src/data/work.js</code> and paste a Google Drive file ID or unlisted
-                YouTube URL for <strong>{video.title}</strong> to play it right here.
+              <p style={{ maxWidth: '46ch', color: 'var(--muted)' }}>
+                Paste a Google Drive file ID or YouTube URL in <code>src/data/work.js</code>.
               </p>
             </div>
           ) : (
@@ -96,7 +102,7 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
           )}
         </div>
 
-        {video.note && <p style={{ fontSize: '1.05rem', color: 'var(--ink-soft)' }}>{video.note}</p>}
+        {video.note && <p style={{ fontSize: '1rem', color: 'var(--muted)' }}>{video.note}</p>}
 
         {hasDetails && (
           <div className="modal-details-grid">
@@ -108,7 +114,7 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
             )}
             {video.client && (
               <div>
-                <p className="modal-details-label">Client</p>
+                <p className="modal-details-label">Channel / Client</p>
                 <p>{video.client}</p>
               </div>
             )}
@@ -125,14 +131,22 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
           <div className="modal-nav-group">
             {hasNav && (
               <>
-                <button type="button" className="btn btn-white" onClick={goPrev}>
+                <button type="button" className="btn btn-glass" onClick={goPrev}>
                   ← Prev
                 </button>
-                <button type="button" className="btn btn-white" onClick={goNext}>
+                <button type="button" className="btn btn-glass" onClick={goNext}>
                   Next →
                 </button>
               </>
             )}
+
+            <button
+              type="button"
+              className="btn btn-glass"
+              onClick={() => setFrameMode(isVertical ? '16:9' : '9:16')}
+            >
+              {isVertical ? 'Switch 16:9' : 'Switch 9:16'}
+            </button>
           </div>
 
           {source.openUrl && (
@@ -140,7 +154,7 @@ const VideoModal = ({ video, items = [], onClose, onSelect }) => {
               href={source.openUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-blue"
+              className="btn btn-gold"
             >
               Open source ↗
             </a>

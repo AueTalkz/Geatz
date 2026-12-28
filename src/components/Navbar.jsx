@@ -16,7 +16,7 @@ const Navbar = () => {
   const menuOpen = menuOpenPath === pathname;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -33,9 +33,14 @@ const Navbar = () => {
   return (
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="container nav-bar">
-          <Link to="/" className="nav-brand" aria-label="Geatz Home" onClick={() => setMenuOpenPath(null)}>
-            <span className="nav-brand-dot" aria-hidden="true" />
+        <div className="nav-pill">
+          <Link
+            to="/"
+            className="nav-brand"
+            aria-label="Geatz Home"
+            onClick={() => setMenuOpenPath(null)}
+          >
+            <span className="rec-dot" aria-hidden="true" />
             <span>Geatz</span>
           </Link>
 
@@ -52,14 +57,18 @@ const Navbar = () => {
             ))}
           </nav>
 
+          <Link to="/contact" className="nav-cta">
+            Let&apos;s talk <span aria-hidden="true">↗</span>
+          </Link>
+
           <button
             type="button"
             className="nav-menu-btn"
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpenPath(menuOpen ? null : pathname)}
           >
-            {menuOpen ? 'Close' : 'Menu'}
+            {menuOpen ? 'Close ✕' : 'Menu'}
           </button>
         </div>
       </header>
@@ -81,9 +90,14 @@ const Navbar = () => {
             ))}
           </nav>
 
-          <p style={{ opacity: 0.78, fontSize: '0.9rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Edit · Create · Think
-          </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span className="mono" style={{ color: 'var(--gold)' }}>
+              ● REC · EDIT SUITE
+            </span>
+            <span className="mono" style={{ opacity: 0.68 }}>
+              EDIT / CREATE / THINK
+            </span>
+          </div>
         </div>
       )}
     </>

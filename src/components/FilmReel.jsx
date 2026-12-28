@@ -1,17 +1,14 @@
 import PosterThumb from './PosterThumb';
 
-const SPROCKET_COUNT = 36;
+const SPROCKET_COUNT = 42;
 
 const FilmReel = ({ items, onSelect }) => {
   if (!items || items.length === 0) return null;
-
-  // Duplicate the sequence enough times so wide screens see a continuous reel loop.
-  const baseSet = items.length < 4 ? [...items, ...items] : items;
-  const loopItems = [...baseSet, ...baseSet];
+  const loopItems = [...items, ...items];
 
   return (
-    <div className="reel-shell" aria-label="Video reel strip">
-      <div className="reel-holes" aria-hidden="true">
+    <div className="reel-band" aria-label="Scrolling film reel of videos">
+      <div className="reel-sprockets" aria-hidden="true">
         {Array.from({ length: SPROCKET_COUNT }, (_, i) => (
           <span key={i} />
         ))}
@@ -30,16 +27,16 @@ const FilmReel = ({ items, onSelect }) => {
               <div className="reel-frame-media">
                 <PosterThumb video={item} showTitle={false} showPlay={true} />
               </div>
-              <div className="reel-frame-meta">
+              <div className="reel-frame-foot">
                 <span className="reel-frame-title">{item.title}</span>
-                <span className="reel-frame-index">#{item.index}</span>
+                <span className="reel-frame-idx">#{item.index}</span>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      <div className="reel-holes" aria-hidden="true">
+      <div className="reel-sprockets" aria-hidden="true">
         {Array.from({ length: SPROCKET_COUNT }, (_, i) => (
           <span key={i} />
         ))}

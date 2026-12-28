@@ -22,21 +22,18 @@ const PosterThumb = ({ video, showTitle = true, showPlay = true }) => {
   };
 
   return (
-    <div
-      className="poster-thumb"
-      style={{
-        backgroundColor: bg,
-        color: fg,
-      }}
-    >
+    <div className="poster-thumb" style={{ backgroundColor: bg, color: fg }}>
       {showImage ? (
-        <img
-          src={thumbSrc}
-          alt={video.title}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setImgFailed(true)}
-        />
+        <>
+          <img
+            src={thumbSrc}
+            alt={video.title}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+          />
+          <div className="poster-thumb-scrim" aria-hidden="true" />
+        </>
       ) : (
         <>
           <div className="poster-thumb-stripe" style={{ color: accent }} />
@@ -45,24 +42,25 @@ const PosterThumb = ({ video, showTitle = true, showPlay = true }) => {
           </div>
           <div className="poster-thumb-art">
             <span
-              className="pill"
-              style={{
-                background: accent,
-                color: '#17123f',
-                width: 'fit-content',
-              }}
+              className="chip"
+              style={{ background: accent, color: '#17123f', width: 'fit-content' }}
             >
               {video.category}
             </span>
             {showTitle && (
-              <span className="poster-thumb-title">{video.title}</span>
+              <span
+                className="display"
+                style={{ fontSize: 'clamp(1.1rem, 2vw, 1.6rem)', maxWidth: '15ch' }}
+              >
+                {video.title}
+              </span>
             )}
           </div>
         </>
       )}
 
       {showPlay && (
-        <span className="play-badge" aria-hidden="true">
+        <span className="play-orb" aria-hidden="true">
           <PlayIcon />
         </span>
       )}

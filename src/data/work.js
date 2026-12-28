@@ -235,8 +235,8 @@ export const scripts = [
 ];
 
 export function getCategoryPillClass(category) {
-  if (category === 'Creator') return 'pill-gold';
-  if (category === 'Brands & tech') return 'pill-blue';
-  if (category === 'Pop culture') return 'pill-pink';
-  return 'pill-white';
+  if (category === 'Creator') return 'chip-gold';
+  if (category === 'Brands & tech') return 'chip-blue';
+  if (category === 'Pop culture') return 'chip-pink';
+  return 'chip-glass';
 }

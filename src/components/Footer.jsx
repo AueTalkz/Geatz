@@ -7,12 +7,12 @@ const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-inner">
+        <div className="footer-top">
           <div>
-            <Link to="/" className="footer-brand display">
+            <Link to="/" className="footer-brand display text-gradient">
               {profile.name}
             </Link>
-            <p style={{ marginTop: '0.5rem', opacity: 0.85, maxWidth: '40ch' }}>
+            <p style={{ marginTop: '0.65rem', color: 'var(--muted)', maxWidth: '42ch' }}>
               {profile.role}. {profile.tanglishLine}
             </p>
           </div>
@@ -38,8 +38,8 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 {profile.name}</span>
-          <span>Edit · Create · Think</span>
+          <span>© 2026 {profile.name} · BUILT AROUND STORIES</span>
+          <span>● REC — EDIT · CREATE · THINK</span>
         </div>
       </div>
     </footer>
