@@ -61,7 +61,7 @@ export const videos = [
     'Day 1',
     'Creator',
     'Talking-head creator edit built around tight pacing and kinetic typography.',
-    { featured: true, role: 'Editor' }
+    { featured: true, role: 'Editor', thumbnail: '/thumbnails/creator-craft.jpg' }
   ),
   v(
     '1B_bT0UipyKiZ8-0FKG_6zz1xPutaQJWA',
@@ -75,7 +75,7 @@ export const videos = [
     'Pal VS Nari',
     'Pop culture',
     'Fast-paced visual edit built around character interaction, compositing, and comedic timing.',
-    { featured: true, role: 'Editor & VFX' }
+    { featured: true, role: 'Editor & VFX', thumbnail: '/thumbnails/pal-vs-nari.jpg' }
   ),
   v(
     '105XuzOgdReeeCfgj9r1tObdIWM-y1Ykf',
@@ -137,7 +137,8 @@ export const videos = [
     '1xfw7ARUtrzZ5tBs9cganI4Dmphf3dZCQ',
     'Best Power Rangers Series',
     'Pop culture',
-    'Nostalgia ranking edit.'
+    'Nostalgia ranking edit.',
+    { thumbnail: '/thumbnails/retro-tv.jpg' }
   ),
   v(
     '1fx5XENsozv_tKGa3d87aCuW8b3H3ncVC',
@@ -156,7 +157,8 @@ export const videos = [
     '1kGMahcli8K5MvRr87JVgmSPOsryPFA5S',
     'Ranking Spider-Man Series',
     'Pop culture',
-    'Spider-Man series ranking edit.'
+    'Spider-Man series ranking edit.',
+    { thumbnail: '/thumbnails/retro-tv.jpg' }
   ),
   v(
     '11kUcDR4xxg2LIRNoq6XzJ4aspyC6wXd0',
@@ -182,7 +184,7 @@ export const videos = [
     'Must Watch These Shows in Tamil',
     'Pop culture',
     'Ben 10, Spider-Man, and Power Rangers picks for AueTalkz.',
-    { client: 'AueTalkz' }
+    { client: 'AueTalkz', thumbnail: '/thumbnails/retro-tv.jpg' }
   ),
   v(
     '1qhwjLlzf4ON4PlyldvpVhOJ-GSTT_RGx',

@@ -23,13 +23,29 @@ const About = () => {
             <div>
               <span className="eyebrow" style={{ color: 'var(--ink)' }}>
                 <span className="eyebrow-bar" />
-                About the creator
+                About {profile.fullName}
               </span>
               <h1 className="page-hero-title display">
                 So, who is {profile.name}?
               </h1>
 
-              <div className="lang-switch" role="group" aria-label="Story language" style={{ marginTop: '1.25rem' }}>
+              {/* Inspiring 2-liner intro */}
+              <div style={{ marginTop: '1.15rem', maxWidth: '58ch', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {profile.twoLiner.map((line, idx) => (
+                  <p
+                    key={idx}
+                    style={{
+                      fontSize: 'clamp(1.06rem, 1.7vw, 1.28rem)',
+                      fontWeight: idx === 0 ? 700 : 500,
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+
+              <div className="lang-switch" role="group" aria-label="Story language" style={{ marginTop: '1.35rem' }}>
                 <button
                   type="button"
                   className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
@@ -54,12 +70,15 @@ const About = () => {
                 <span className="chip chip-pink">● On air</span>
                 <span className="mono" style={{ color: 'var(--gold)' }}>ID // 001</span>
               </div>
-              <div className="display text-gradient" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.6rem)' }}>
-                Itz {profile.name}
+              <div className="display text-gradient" style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.3rem)' }}>
+                {profile.fullName}
               </div>
+              <p className="mono" style={{ color: 'var(--gold)', fontSize: '0.74rem' }}>
+                AKA ITZ {profile.name.toUpperCase()} · {profile.role}
+              </p>
               <p style={{ color: 'var(--muted)', fontSize: '0.96rem' }}>
-                {profile.role}. Experimenting with edits, scripts, pacing, and stories that people
-                actually finish watching.
+                Experimenting with edits, hooks, pacing, and stories that people actually finish
+                watching.
               </p>
             </div>
           </div>
@@ -153,7 +172,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── OPTIONAL RESUME SECTIONS ── */}
+      {/* ── RESUME: EDUCATION & WORK (rendered when populated in src/data/story.js) ── */}
       {hasResume && (
         <section className="band band-paper">
           <div className="container">

@@ -5,10 +5,15 @@
 
 export const profile = {
   name: 'Geatz',
+  fullName: 'Vasudev Kumar',
   role: 'Video Editor & Content Creator',
   email: 'itzgeatz@gmail.com',
   location: '',
-  tagline: 'I edit videos, write scripts, and obsess over why people keep watching.',
+  twoLiner: [
+    "I'm Vasudev Kumar (Geatz) — a self-driven video editor & storyteller who turns raw timelines into cuts people actually finish watching.",
+    'From late-night college experiments to punchy Tamil & English edits, I chase rhythm, clarity, and emotion over empty effects.',
+  ],
+  tagline: 'I edit videos, shape hooks, and obsess over why people keep watching.',
   tanglishLine: 'Chumma effects illa — story connect aagura maari cut.',
   /**
    * Add real URLs only. Empty strings are intentionally hidden (no dead # links).
@@ -50,16 +55,14 @@ export const pillars = [
     desc: 'From raw footage to final cut — pacing, clarity, sound, and visual punch tuned to hold attention.',
     cta: 'Watch the work',
     to: '/work',
-    theme: 'triad-gold',
   },
   {
     num: '02',
     slug: 'Create',
     tagline: 'Shape it before the timeline.',
-    desc: 'Scripts, hooks, and content structure. Good edits start on a blank page, not inside Premiere.',
-    cta: 'Read the scripts',
-    to: '/scripts',
-    theme: 'triad-pink',
+    desc: 'Hooks, storytelling beats, and content structure. Good edits start with a clear idea, not inside Premiere.',
+    cta: 'Explore all cuts',
+    to: '/work',
   },
   {
     num: '03',
@@ -68,7 +71,6 @@ export const pillars = [
     desc: 'Audience first, ego second. Every cut, sound cue, and frame has to earn its place.',
     cta: 'My story & rules',
     to: '/about',
-    theme: 'triad-ink',
   },
 ];
 
@@ -118,7 +120,7 @@ export const tools = [
 ];
 
 /**
- * Optional resume sections shown on the About page when non-empty.
+ * Optional resume sections shown on the About page when populated.
  * Example entry:
  *   { title: 'Degree / Role', place: 'College / Company', year: '2022–2025', note: 'Optional line' }
  */

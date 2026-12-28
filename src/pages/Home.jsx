@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import FilmReel from '../components/FilmReel';
 import PosterThumb from '../components/PosterThumb';
 import VideoModal from '../components/VideoModal';
-import { featuredVideos, getCategoryPillClass, scripts, videos } from '../data/work';
+import { featuredVideos, getCategoryPillClass, videos } from '../data/work';
 import { pillars, profile } from '../data/story';
 
 const TIMELINE_CLIPS = [
@@ -278,8 +278,8 @@ const Home = () => {
               <Link to="/contact" className="btn btn-gold">
                 Start a project ↗
               </Link>
-              <Link to="/scripts" className="btn btn-glass">
-                Read scripts
+              <Link to="/about" className="btn btn-glass">
+                About {profile.name}
               </Link>
             </div>
           </div>
@@ -290,8 +290,8 @@ const Home = () => {
               <div className="pulse-label">Playable edits</div>
             </div>
             <div className="pulse-stat">
-              <div className="pulse-num display">{scripts.length}</div>
-              <div className="pulse-label">Live Google Docs</div>
+              <div className="pulse-num display">{featuredVideos.length}</div>
+              <div className="pulse-label">Featured cuts</div>
             </div>
             <div className="pulse-stat">
               <div className="pulse-num display">3</div>

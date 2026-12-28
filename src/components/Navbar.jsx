@@ -4,7 +4,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
-  { label: 'Scripts', to: '/scripts' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];

@@ -20,7 +20,6 @@ const Footer = () => {
           <nav className="footer-nav" aria-label="Footer">
             <Link to="/">Home</Link>
             <Link to="/work">Work</Link>
-            <Link to="/scripts">Scripts</Link>
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -38,7 +37,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 {profile.name} · BUILT AROUND STORIES</span>
+          <span>© 2026 {profile.fullName} ({profile.name}) · BUILT AROUND STORIES</span>
           <span>● REC — EDIT · CREATE · THINK</span>
         </div>
       </div>
