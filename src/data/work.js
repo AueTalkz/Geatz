@@ -31,7 +31,7 @@ let nextId = 1;
 
 export function v(sourceId, title, category, note = '', extra = {}) {
   const index = nextId++;
-  const slug = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${index}`;
+  const slug = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cut'}-${index}`;
   const theme = POSTER_THEMES[(index - 1) % POSTER_THEMES.length];
 
   return {
@@ -51,45 +51,158 @@ export function v(sourceId, title, category, note = '', extra = {}) {
 }
 
 /**
- * Portfolio videos.
- * Replace '' with your Google Drive file ID or unlisted YouTube URL to play live.
+ * Portfolio videos (all verified from Geatz's shared Google Drive folder).
+ * Note: Script1.mp4 is excluded because it is listed as a duplicate of Bamboo Lyf in REDESIGN.md.
  */
 export const videos = [
+  // ── Featured picks (shown on Home) ──
   v(
-    '',
+    '1Vzo2Dgqt4w0qK42sqS365bb4s6-tVTsc',
+    'Day 1',
+    'Creator',
+    'Talking-head creator edit built around tight pacing and kinetic typography.',
+    { featured: true, role: 'Editor' }
+  ),
+  v(
+    '1B_bT0UipyKiZ8-0FKG_6zz1xPutaQJWA',
+    'Before / After — Day 1',
+    'Creator',
+    'Side-by-side breakdown showing the jump from raw cut to finished Day 1 edit.',
+    { featured: true, role: 'Editor' }
+  ),
+  v(
+    '1PAr2RBEwwKsY2rshlbkPXoT3I-_4oq4x',
     'Pal VS Nari',
     'Pop culture',
-    'Fast-paced visual edit built around character interaction, compositing, VFX, and comedic timing.',
+    'Fast-paced visual edit built around character interaction, compositing, and comedic timing.',
     { featured: true, role: 'Editor & VFX' }
   ),
   v(
-    '',
-    'Day 1 — Creator Journey',
-    'Creator',
-    'Short-form talking-head edit shaped around tight pacing and kinetic typography.',
-    { featured: true, role: 'Editor & Sound Designer' }
-  ),
-  v(
-    '',
-    'Motion & VFX Showreel',
-    'Creator',
-    'Montage of speed ramps, clean plates, sound design, and motion graphics craft.',
-    { featured: true, role: 'VFX & Motion Designer' }
-  ),
-  v(
-    '',
-    'Brand & Tech Showcase',
+    '105XuzOgdReeeCfgj9r1tObdIWM-y1Ykf',
+    'Top 3 Samsung Phones',
     'Brands & tech',
-    'Slot ready for your next brand or tech edit — paste a Drive ID or YouTube URL in src/data/work.js.',
-    { featured: true, role: 'Video Editor' }
+    'Tech edit from the Tamil Tech Project folder.',
+    { featured: true, client: 'Tamil Tech Project' }
+  ),
+
+  // ── Creator ──
+  v(
+    '1B0YO1BCkaFrHOJvNdEs2MFyPEzvad0kc',
+    'Copyright Strikes Explained',
+    'Creator',
+    'Creator explainer breaking down copyright strikes clearly.'
+  ),
+  v(
+    '1i_4pA7ev-RpUDfBB4EpfOepHZqJkVutb',
+    'Mrtt Edit',
+    'Creator',
+    'Content edit from the portfolio Drive.'
+  ),
+
+  // ── Brands & tech ──
+  v(
+    '1S5ZYsn8kQcDRAD0FmeLbW3vwpPnjjXQF',
+    'Bamboo Lyf',
+    'Brands & tech',
+    'Brand video cut.'
+  ),
+  v(
+    '1ea8IWHjOwe4mLN1XuejTuqsLRg8KZ6hb',
+    'Bolt',
+    'Brands & tech',
+    'Final product/brand edit.'
+  ),
+  v(
+    '1U-hiyrr7jyBZqwA1jS6Kb4crRKvPLnNt',
+    'Samsung Deals',
+    'Brands & tech',
+    'Tech deals showcase cut.'
+  ),
+  v(
+    '19kKyAUoyRJ0OwsjSW7q8ScULlonv2chz',
+    'Sanchar Saathi',
+    'Brands & tech',
+    'Tech explainer edit.'
+  ),
+
+  // ── Pop culture ──
+  v(
+    'https://youtube.com/shorts/RbBlLzwSCCs',
+    'Palworld vs Nintendo — Parithabangal Meme',
+    'Pop culture',
+    'Published YouTube Short (Yeshwin Official).',
+    { client: 'Yeshwin Official' }
+  ),
+  v(
+    '1xfw7ARUtrzZ5tBs9cganI4Dmphf3dZCQ',
+    'Best Power Rangers Series',
+    'Pop culture',
+    'Nostalgia ranking edit.'
+  ),
+  v(
+    '1fx5XENsozv_tKGa3d87aCuW8b3H3ncVC',
+    'Legendz ZA',
+    'Pop culture',
+    'Gaming / pop-culture cut.'
+  ),
+  v(
+    '1cbZzH7GEx_-DWv346q38TSimTay23ug9',
+    'Marakama Check Pannavendiya Animez',
+    'Pop culture',
+    'Tamil anime recommendations for AueTalkz.',
+    { client: 'AueTalkz' }
+  ),
+  v(
+    '1kGMahcli8K5MvRr87JVgmSPOsryPFA5S',
+    'Ranking Spider-Man Series',
+    'Pop culture',
+    'Spider-Man series ranking edit.'
+  ),
+  v(
+    '11kUcDR4xxg2LIRNoq6XzJ4aspyC6wXd0',
+    'Shinchan Edit',
+    'Pop culture',
+    'Schinchann Vdo1 cut.'
+  ),
+  v(
+    '1wAuXjZaMmE2Mqx99v3kPnXanrw_xOvSw',
+    'Solo Leveling S2 Roast',
+    'Pop culture',
+    'Anime commentary and roast edit.'
+  ),
+  v(
+    '1JhVdrL4Ejj8x9i0ORdNEIq1Tz-JgYp0F',
+    'Boruto Two Blue Vortex Ch. 16 — Sumire Is Mad',
+    'Pop culture',
+    'Tamil manga breakdown for GeatzTalkz.',
+    { client: 'GeatzTalkz' }
+  ),
+  v(
+    '1u1fVg86zp0HoFzEk9A4zQ8CFoxQPAI2R',
+    'Must Watch These Shows in Tamil',
+    'Pop culture',
+    'Ben 10, Spider-Man, and Power Rangers picks for AueTalkz.',
+    { client: 'AueTalkz' }
+  ),
+  v(
+    '1qhwjLlzf4ON4PlyldvpVhOJ-GSTT_RGx',
+    'மறக்கபட்ட TV Shows',
+    'Pop culture',
+    'Forgotten Tamil TV shows throwback for AueTalkz.',
+    { client: 'AueTalkz' }
+  ),
+  v(
+    '1q75gT11flSDIhNfmGbTB7PLwQo1fBW4c',
+    'Top 3 Animes in 2025',
+    'Pop culture',
+    'Short-form anime countdown.'
   ),
 ];
 
 export const featuredVideos = videos.filter((item) => item.featured).slice(0, 4);
 
 /**
- * Scripts shown on the Scripts page.
- * Add each real Google Docs share link to `docUrl` to open it directly.
+ * Scripts shown on the Scripts page (real Google Docs from Geatz Video & Content.docx).
  */
 export const scripts = [
   {
@@ -97,36 +210,27 @@ export const scripts = [
     num: '01',
     title: 'The Intro',
     tag: 'Storytelling',
-    desc: 'Personal storytelling and creator introduction script built to hook fast and sound human.',
-    docUrl: '',
-    excerpt: 'Written to introduce who I am, why I started experimenting, and why the story always beats the transition.',
-  },
-  {
-    id: 'things-to-focus-on',
-    num: '02',
-    title: 'Things to Focus On',
-    tag: 'Education',
-    desc: 'Creator education piece breaking down audience-first content before flashy editing tricks.',
-    docUrl: '',
-    excerpt: 'A clear, structured rundown of clarity, pacing, hooks, and removing anything that fights the main point.',
-  },
-  {
-    id: 'scripting',
-    num: '03',
-    title: 'Scripting',
-    tag: 'Process',
-    desc: 'My AI-assisted scripting workflow for turning rough thoughts into camera-ready lines.',
-    docUrl: '',
-    excerpt: 'How I pair fast outlining with my own voice so ideas stay sharp instead of sounding robotic.',
+    desc: 'Personal storytelling and creator introduction script for freshers figuring out what comes next.',
+    docUrl: 'https://docs.google.com/document/d/1MSEJ8uiaKzvVusgvQ-_rS4Fp-NMu8pejP2qxOoOhBjE/edit?usp=drive_link',
+    excerpt: 'Neenga oru Fresher ahh illa college padikarengala — opens with a direct hook and camera beat.',
   },
   {
     id: 'the-plan',
-    num: '04',
+    num: '02',
     title: 'The Plan',
     tag: 'Strategy',
-    desc: 'Series planning and content structure mapping ideas from hook to upload.',
-    docUrl: '',
-    excerpt: 'Breaking big concepts into repeatable formats where every video has a single job and a reason to exist.',
+    desc: 'Series planning script mapping out the main content direction after the intro video.',
+    docUrl: 'https://docs.google.com/document/d/1C-LKoy1to12y-JJsrtBc4ePien1aM6XeFXO1D_dtWFM/edit?usp=drive_link',
+    excerpt: 'Breaks down the plan for the next videos with meme-beat pacing cues.',
+  },
+  {
+    id: 'itz-geatz-intro',
+    num: '03',
+    title: 'Itz Geatz Intro',
+    tag: 'Creator intro',
+    desc: 'Channel intro script reflecting on college, job hunting, failing, and starting again.',
+    docUrl: 'https://docs.google.com/document/d/1RXRMscHdt0URAn1QJCBHSBSl_yxIfZqh5VldltP9BMo/edit?usp=drive_link',
+    excerpt: 'Life la oru stage varum — Padichom, work try pandrom, fail aanom, again elundhu odarom.',
   },
 ];
 

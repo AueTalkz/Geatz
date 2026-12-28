@@ -29,8 +29,9 @@ const Scripts = () => {
           </span>
           <h1 className="page-hero-title display">Before the timeline.</h1>
           <p className="lead" style={{ color: 'rgba(255,255,255,0.94)' }}>
-            Some work starts with footage. Some starts with a blank page. Here are the four
-            scripts shaping how I think, write, and structure content.
+            Some work starts with footage. Some starts with a blank page. Here are {scripts.length}{' '}
+            real scripts shaping how I think, write, and structure content — each opens directly in
+            Google Docs.
           </p>
         </div>
       </section>
