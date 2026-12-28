@@ -1,59 +1,91 @@
-import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/work' },
+  { label: 'Scripts', to: '/scripts' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+];
 
 const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled]= useState(false);
-  const location = useLocation();
+  const [menuOpenPath, setMenuOpenPath] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const menuOpen = menuOpenPath === pathname;
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [location]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isActive = (path) => location.pathname === path ? 'active' : '';
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
 
   return (
     <>
-      <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container nav-inner">
-          <Link to="/" className="brand">GEATZ</Link>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="container nav-bar">
+          <Link to="/" className="nav-brand" aria-label="Geatz Home" onClick={() => setMenuOpenPath(null)}>
+            <span className="nav-brand-dot" aria-hidden="true" />
+            <span>Geatz</span>
+          </Link>
 
-          <nav className="nav-links">
-            <Link to="/work"    className={isActive('/work')}>WORK</Link>
-            <Link to="/create"  className={isActive('/create')}>CREATE</Link>
-            <Link to="/think"   className={isActive('/think')}>THINK</Link>
-            <Link to="/about"   className={isActive('/about')}>ABOUT</Link>
-            <Link to="/contact" className={isActive('/contact')}>CONTACT</Link>
-            <Link to="/contact" className="nav-cta-btn">LET'S TALK ↗</Link>
+          <nav className="nav-desktop" aria-label="Primary">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
           <button
-            className={`hamburger ${menuOpen ? 'open' : ''}`}
-            onClick={() => setMenuOpen(o => !o)}
-            aria-label="Toggle menu"
+            type="button"
+            className="nav-menu-btn"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpenPath(menuOpen ? null : pathname)}
           >
-            <span /><span /><span />
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </header>
 
-      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <nav className="mobile-nav-links">
-          <Link to="/work">Work</Link>
-          <Link to="/create">Create</Link>
-          <Link to="/think">Think</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/contact" style={{ color: 'var(--accent)' }}>Let's Talk ↗</Link>
-        </nav>
-        <p className="mobile-menu-footer uppercase">EDIT · CREATE · THINK · REPEAT</p>
-      </div>
+      {menuOpen && (
+        <div className="nav-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+          <nav className="nav-mobile-links" aria-label="Mobile">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setMenuOpenPath(null)}
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">↗</span>
+              </NavLink>
+            ))}
+          </nav>
+
+          <p style={{ opacity: 0.78, fontSize: '0.9rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            Edit · Create · Think
+          </p>
+        </div>
+      )}
     </>
   );
 };

@@ -1,61 +1,90 @@
-import { useEffect } from 'react';
-import ProjectCard from '../components/ProjectCard';
-import useReveal from '../hooks/useReveal';
-
-const projects = [
-  { id:'pal-vs-nari',        title:'Pal VS Nari',              category:'Entertainment · Short-form · Visual Editing' },
-  { id:'basic-mistake',      title:'Basic Mistake Done By All', category:'Creator Content · Educational · Storytelling' },
-  { id:'day-1',              title:'Day 1',                    category:'Creator Content · Short-form · Talking Head' },
-  { id:'before-after-day-1', title:'Before / After — Day 1',   category:'Social Content · Visual Design · Series' },
-];
+import { useState } from 'react';
+import VideoCard from '../components/VideoCard';
+import VideoModal from '../components/VideoModal';
+import { CATEGORIES, videos } from '../data/work';
 
 const Work = () => {
-  useReveal();
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeVideo, setActiveVideo] = useState(null);
+
+  const filtered = activeCategory === 'All'
+    ? videos
+    : videos.filter((item) => item.category === activeCategory);
+
+  const countFor = (cat) => (cat === 'All'
+    ? videos.length
+    : videos.filter((item) => item.category === cat).length);
 
   return (
-    <div className="page-enter" style={{ paddingTop:'120px' }}>
-      <section className="section" style={{ paddingTop:0 }}>
+    <div className="page">
+      <section className="page-hero band-ink">
         <div className="container">
-          <p className="section-label reveal">ALL PROJECTS</p>
-          <h1 className="work-page-title reveal">
-            THE WORK.
-          </h1>
-          <p className="text-muted reveal" style={{ fontSize:'var(--body)', maxWidth:'500px', marginTop:'1rem', lineHeight:'1.7' }}>
-            Every project is a study in clarity, pacing, and making the idea land.
+          <span className="eyebrow" style={{ color: 'var(--gold)' }}>
+            Work archive
+          </span>
+          <h1 className="page-hero-title display">All edits.</h1>
+          <p className="lead" style={{ color: 'rgba(255,255,255,0.88)' }}>
+            Every video opens right here in one player — use the arrow keys or buttons to flip
+            through cuts like a screening room.
           </p>
+
+          <div className="filter-row" role="tablist" aria-label="Filter videos by category">
+            {CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`filter-pill ${isActive ? 'active' : ''}`}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  <span>{category}</span>
+                  <span className="filter-count">{countFor(category)}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <div className="marquee-wrap">
-        <div className="marquee-track">
-          {Array(16).fill(0).map((_, i) => (
-            <span key={i} className="marquee-item">EDIT <span className="dot">·</span></span>
-          ))}
-        </div>
-      </div>
-
-      <section className="section">
+      <section className="band band-paper" style={{ borderBottom: 'none', minHeight: '55vh' }}>
         <div className="container">
-          {projects.map((p, i) => (
-            <div key={p.id} className={`work-list-item reveal reveal-delay-${(i % 3)+1}`}>
-              <ProjectCard {...p} link={`/work/${p.id}`} />
+          {filtered.length === 0 ? (
+            <div
+              style={{
+                border: 'var(--border)',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--white)',
+                padding: '3rem 2rem',
+                textAlign: 'center',
+                boxShadow: 'var(--shadow-sm)',
+              }}
+            >
+              <p className="display" style={{ fontSize: '2rem' }}>
+                Nothing in {activeCategory} yet.
+              </p>
+              <p style={{ marginTop: '0.5rem', color: 'var(--ink-soft)' }}>
+                Add a cut in <code>src/data/work.js</code> with category &lsquo;{activeCategory}&rsquo;.
+              </p>
             </div>
-          ))}
+          ) : (
+            <div className="video-grid video-grid-3">
+              {filtered.map((video) => (
+                <VideoCard key={video.id} video={video} onSelect={setActiveVideo} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <style>{`
-        .work-page-title {
-          font-size: var(--hero);
-          letter-spacing: -0.04em;
-          line-height: 0.9;
-          text-transform: uppercase;
-          margin-top: 0.5rem;
-        }
-        .work-list-item { margin-bottom: 4rem; }
-        @media(min-width:768px){.work-list-item{margin-bottom:6rem;}}
-      `}</style>
+      <VideoModal
+        video={activeVideo}
+        items={filtered}
+        onClose={() => setActiveVideo(null)}
+        onSelect={setActiveVideo}
+      />
     </div>
   );
 };
