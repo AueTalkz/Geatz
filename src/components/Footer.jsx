@@ -37,7 +37,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 {profile.fullName} ({profile.name}) · BUILT AROUND STORIES</span>
+          <span>© 2026 {profile.name} · BUILT AROUND STORIES</span>
           <span>● REC — EDIT · CREATE · THINK</span>
         </div>
       </div>

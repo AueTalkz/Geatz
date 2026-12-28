@@ -23,7 +23,7 @@ const About = () => {
             <div>
               <span className="eyebrow" style={{ color: 'var(--ink)' }}>
                 <span className="eyebrow-bar" />
-                About {profile.fullName}
+                About {profile.name}
               </span>
               <h1 className="page-hero-title display">
                 So, who is {profile.name}?
@@ -65,21 +65,27 @@ const About = () => {
               </div>
             </div>
 
-            <div className="creator-badge-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="creator-portrait-card">
+              <img
+                src={profile.portrait}
+                alt={`${profile.name} — ${profile.role}`}
+                className="creator-portrait-img"
+              />
+              <div className="creator-portrait-scrim" aria-hidden="true" />
+
+              <div className="creator-portrait-top">
                 <span className="chip chip-pink">● On air</span>
-                <span className="mono" style={{ color: 'var(--gold)' }}>ID // 001</span>
+                <span className="chip chip-glass">EDIT SUITE</span>
               </div>
-              <div className="display text-gradient" style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.3rem)' }}>
-                {profile.fullName}
+
+              <div className="creator-portrait-bottom">
+                <div className="display text-gradient" style={{ fontSize: 'clamp(2.4rem, 5vw, 3.3rem)' }}>
+                  {profile.name}
+                </div>
+                <p className="mono" style={{ color: 'var(--gold)', fontSize: '0.72rem' }}>
+                  {profile.role}
+                </p>
               </div>
-              <p className="mono" style={{ color: 'var(--gold)', fontSize: '0.74rem' }}>
-                AKA ITZ {profile.name.toUpperCase()} · {profile.role}
-              </p>
-              <p style={{ color: 'var(--muted)', fontSize: '0.96rem' }}>
-                Experimenting with edits, hooks, pacing, and stories that people actually finish
-                watching.
-              </p>
             </div>
           </div>
         </div>

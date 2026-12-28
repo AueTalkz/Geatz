@@ -5,12 +5,12 @@
 
 export const profile = {
   name: 'Geatz',
-  fullName: 'Vasudev Kumar',
   role: 'Video Editor & Content Creator',
   email: 'itzgeatz@gmail.com',
   location: '',
+  portrait: '/geatz-portrait.jpg',
   twoLiner: [
-    "I'm Vasudev Kumar (Geatz) — a self-driven video editor & storyteller who turns raw timelines into cuts people actually finish watching.",
+    "I'm Geatz — a self-driven video editor & storyteller who turns raw timelines into cuts people actually finish watching.",
     'From late-night college experiments to punchy Tamil & English edits, I chase rhythm, clarity, and emotion over empty effects.',
   ],
   tagline: 'I edit videos, shape hooks, and obsess over why people keep watching.',
